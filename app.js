@@ -23,3 +23,10 @@ console.log("User Info:" ,userInfo);
 console.log("Free Memory:" ,freeMemory);
 console.log("Total Memory:" ,totalMemory);
 console.log("Up Time:" ,uptime);
+
+import process from "process";
+console.log(process.argv);
+
+import { configDotenv } from "dotenv";
+configDotenv();
+console.log(process.env.PORT);
