@@ -1,42 +1,41 @@
 const fs = require("fs");
 const path = require("path");
+const toursFilePath = path.join(__dirname, "../data/tours.json");
 
-const toursFilePath = path.join(__dirname, "../data/tour.json");
-
-// Get all tours
 const getAll = () => {
-    const toursData = fs.readFileSync(toursFilePath, "utf-8");
-
-    return JSON.parse(toursData);
+  const tourData = fs.readFileSync(toursFilePath, "utf-8");
+  return JSON.parse(tourData);
 };
 
-// Get tour by ID
 const getById = (id) => {
-    const tours = getAll();
-
-    return tours.find((tour) => tour.id === id);
+  const tours = getAll();
+  return tours.find((tour) => tour.id === id);
 };
 
-// Get tours by query
 const getByQuery = (query) => {
-    const tours = getAll();
-
-    return tours.filter((tour) =>
-        tour.name.toLowerCase().includes(query.toLowerCase())
-    );
+  const tours = getAll();
+  return tours.filter((tour) => tour.name.includes(query));
 };
 
-// Save tours
-const save = (tours) => {
-    fs.writeFileSync(
-        toursFilePath,
-        JSON.stringify(tours, null, 2)
-    );
+const update = (id, updatedData) => {
+  const tours = getAll();
+  const index = tours.findIndex((tour) => tour.id === id);
+  if (index === -1) return null;
+
+  tours[index] = { ...tours[index], ...updatedData, id };
+  fs.writeFileSync(toursFilePath, JSON.stringify(tours, null, 2));
+  return tours[index];
+};
+
+const save = (tour) => {
+  const tours = getAll();
+  tours.push(tour);
+  fs.writeFileSync(toursFilePath, JSON.stringify(tours, null, 2));
 };
 
 module.exports = {
-    getAll,
-    getById,
-    getByQuery,
-    save
-};
+  getAll,
+  getById,
+  getByQuery,
+  save,
+}; //

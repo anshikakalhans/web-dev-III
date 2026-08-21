@@ -26,5 +26,17 @@
     "description": "Experience the thrill of a wildlife safari and see exotic animals.",
     "price": 2500,
     "duration": "6 days"
+  },
+  {
+    "id": 5,
+    "name": "Manali Tour",
+    "price": 5000,
+    "duration": 5
+  },
+  {
+    "id": 6,
+    "name": "Bali Tour",
+    "price": 5000,
+    "duration": 5
   }
 ]
